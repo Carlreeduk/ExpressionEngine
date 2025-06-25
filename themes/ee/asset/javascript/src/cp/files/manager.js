@@ -156,7 +156,7 @@
 
 		function showBigImage(button) {
 			var tooltip = button.find('#preview');
-			var element = button.find('img.thumbnail_img');
+			var element = button.find('img.thumbnail_img, i');
 			var placement = 'top-end';
 			var offset = '60px, 25px';
 			new Popper(element, tooltip, {
@@ -190,11 +190,35 @@
 				} else {
 					style = 'max-height: 200px';
 				}
-				parent.prepend("<p id='preview'><img src='" + path + "' alt='"+alt+"' style='"+style+"' /></p>");
+                parent.prepend("<p id='preview'><img src='" + path + "' alt='"+alt+"' style='"+style+"' /></p>");
 				showBigImage(parent);
 			}, mouseleave: function () {
 				$("#preview").remove();
 			}
 		}, '.f_manager-wrapper .imgpreview');
+
+        let checkForMissingFiles = function() {
+            $('.f_manager-wrapper tr[file_id], .f_manager-wrapper .file-grid__file[file_id]').each(function(index, el) {
+                let fileId = $(el).attr('file_id');
+                $.ajax({
+                    url: EE.BASE + "/files/file/exists/" + fileId,
+                    type: 'HEAD',
+                    success: function() {},
+                    error: function() {
+                        $(el).addClass('missing');
+                        $(el).find('.file-not-found.hidden').removeClass('hidden');
+
+                        // Display the missing-files alert banner if it is present
+                        $('.app-notice-missing-files.hidden').removeClass('hidden');
+                    }
+                })
+            });
+        };
+
+        checkForMissingFiles();
+
+        $('body').on('ee.filemanager.changed', function(event) {
+            checkForMissingFiles();
+        });
 	});
 })(jQuery);
