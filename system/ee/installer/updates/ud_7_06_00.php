@@ -27,6 +27,7 @@ class Updater
     {
         $steps = new \ProgressIterator(
             [
+                'addFluidFieldFilterTable',
                 'addLastEditorId',
             ]
         );
@@ -38,7 +39,77 @@ class Updater
         return true;
     }
 
-    private function addLastEditorId() {
+    private function addFluidFieldFilterTable()
+    {
+        if (ee()->db->table_exists('fluid_field_filters')) {
+            return;
+        }
+
+        ee()->dbforge->add_field(
+            [
+                'filter_id' => [
+                    'type' => 'int',
+                    'constraint' => 11,
+                    'unsigned' => true,
+                    'null' => false,
+                    'auto_increment' => true
+                ],
+                'fluid_field_id' => [
+                    'type' => 'int',
+                    'constraint' => 11,
+                    'unsigned' => true,
+                    'null' => false,
+                ],
+                'field_group_id' => [
+                    'type' => 'int',
+                    'constraint' => 11,
+                    'unsigned' => true,
+                    'null' => true,
+                    'default' => null
+                ],
+                'field_id' => [
+                    'type' => 'int',
+                    'constraint' => 11,
+                    'unsigned' => true,
+                    'null' => true,
+                    'default' => null
+                ],
+                'label' => [
+                    'type' => 'varchar',
+                    'constraint' => 100,
+                    'null' => true
+                ],
+                'icon' => [
+                    'type' => 'varchar',
+                    'constraint' => 255,
+                    'null' => true
+                ],
+                'instructions' => [
+                    'type' => 'text',
+                    'null' => true
+                ],
+                'modified_by_member_id' => [
+                    'type' => 'int',
+                    'constraint' => 10,
+                    'unsigned' => true,
+                    'default' => 0
+                ],
+                'modified_date' => array(
+                    'type' => 'bigint',
+                    'constraint' => 10,
+                    'null' => true,
+                    'default' => null
+                ),
+            ]
+        );
+        ee()->dbforge->add_key('filter_id', true);
+        ee()->dbforge->add_key(['fluid_field_id', 'field_id']);
+        ee()->dbforge->add_key(['fluid_field_id', 'field_group_id']);
+        ee()->smartforge->create_table('fluid_field_filters');
+    }
+
+    private function addLastEditorId()
+    {
         if (! ee()->db->field_exists('edit_member_id', 'channel_titles')) {
             ee()->smartforge->add_column(
                 'channel_titles',
