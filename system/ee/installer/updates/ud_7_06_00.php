@@ -27,6 +27,7 @@ class Updater
     {
         $steps = new \ProgressIterator(
             [
+                'addSnippetAndVariablesVersions',
                 'addLastEditorId',
             ]
         );
@@ -38,7 +39,58 @@ class Updater
         return true;
     }
 
-    private function addLastEditorId() {
+    private function addSnippetAndVariablesVersions()
+    {
+        ee()->smartforge->modify_column(
+            'revision_tracker',
+            [
+                'item_id' => [
+                    'name' => 'item_id',
+                    'type' => 'int',
+                    'constraint' => 10,
+                    'unsigned' => true,
+                    'null' => true,
+                    'default' => null
+                ]
+            ]
+        );
+        if (!ee()->db->field_exists('variable_id', 'revision_tracker')) {
+            ee()->smartforge->add_column(
+                'revision_tracker',
+                array(
+                    'variable_id' => array(
+                        'type' => 'int',
+                        'constraint' => 10,
+                        'unsigned' => true,
+                        'null' => true,
+                        'default' => null
+                    )
+                ),
+                'item_id'
+            );
+        }
+        if (!ee()->db->field_exists('snippet_id', 'revision_tracker')) {
+            ee()->smartforge->add_column(
+                'revision_tracker',
+                array(
+                    'snippet_id' => array(
+                        'type' => 'int',
+                        'constraint' => 10,
+                        'unsigned' => true,
+                        'null' => true,
+                        'default' => null
+                    )
+                ),
+                'item_id'
+            );
+        }
+
+        ee()->smartforge->add_key('revision_tracker', 'snippet_id', 'snippet_id');
+        ee()->smartforge->add_key('revision_tracker', 'variable_id', 'variable_id');
+    }
+
+    private function addLastEditorId()
+    {
         if (! ee()->db->field_exists('edit_member_id', 'channel_titles')) {
             ee()->smartforge->add_column(
                 'channel_titles',
