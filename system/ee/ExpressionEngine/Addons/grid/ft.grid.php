@@ -190,6 +190,7 @@ class Grid_ft extends EE_Fieldtype
             'row_counter' => isset($this->settings['row_counter'])
                 ? get_bool_from_string($this->settings['row_counter'])
                 : false,
+            'accessabilityId' => 'label_for_field_' . $this->field_id,
         ));
         $grid->loadAssets();
         $grid->setNoResultsText(

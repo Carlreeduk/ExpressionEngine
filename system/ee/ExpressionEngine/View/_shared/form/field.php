@@ -6,6 +6,11 @@ $class = (isset($field['class'])) ? $field['class'] : '';
 $class .= ($margin_top) ? ' add-mrg-top' : '';
 $class .= ($margin_left) ? ' add-mrg-left' : '';
 
+$accessability_id = (isset($accessability_id) && $accessability_id !== '')
+    ? 'label_for_field_' . $accessability_id
+    : '';
+$accessability_attr = ($accessability_id !== '') ? ' id="' . $accessability_id . '"' : '';
+
 // Check for a field name override
 if (isset($field['name'])) {
     $field_name = $field['name'];
@@ -42,6 +47,7 @@ if (isset($field['placeholder'])) {
 if (isset($field['group'])) {
     $attrs .= ' data-group="' . $field['group'] . '"';
 }
+
 $has_note = isset($field['note']);
 
 $no_results = (in_array($field['type'], array('select')) &&
@@ -63,7 +69,7 @@ case 'text':
         <div class="<?=$class?>" <?=isset($field['group']) ? ' data-group="' . $field['group'] . '"' : ''?>>
     <?php endif ?>
 
-            <input type="text" name="<?=$field_name?>" value="<?=$value?>"<?=$attrs?> aria-label="<?=$field_name?>">
+            <input type="text" name="<?=$field_name?>" value="<?=$value?>"<?=$attrs?><?=$accessability_attr?>>
 
     <?php if (!empty($class)): ?>
         </div>
@@ -83,20 +89,20 @@ case 'number':
         <div class="<?=$class?>" <?=isset($field['group']) ? ' data-group="' . $field['group'] . '"' : ''?>>
     <?php endif ?>
 
-            <input type="number" name="<?=$field_name?>" value="<?=$value?>"<?=$attrs?> aria-label="<?=$field_name?>">
+            <input type="number" name="<?=$field_name?>" value="<?=$value?>"<?=$attrs?><?=$accessability_attr?>>
 
     <?php if (!empty($class)): ?>
         </div>
     <?php endif ?>
 <?php break;
 case 'file': ?>
-    <input type="file" name="<?=$field_name?>"<?=$attrs?> class="<?=$class?>" aria-label="<?=$field_name?>">
+    <input type="file" name="<?=$field_name?>"<?=$attrs?> class="<?=$class?>"<?=$accessability_attr?>>
 <?php break;
 case 'password': ?>
-    <input type="password" name="<?=$field_name?>" value="<?=$value?>" autocomplete="<?=($field_name=='verify_password' || $field_name=='password_confirm' ? 'current' : 'new')?>-password"<?=$attrs?> class="<?=$class?>" aria-label="<?=$field_name?>">
+    <input type="password" name="<?=$field_name?>" value="<?=$value?>" autocomplete="<?=($field_name=='verify_password' || $field_name=='password_confirm' ? 'current' : 'new')?>-password"<?=$attrs?> class="<?=$class?>"<?=$accessability_attr?>>
 <?php break;
 case 'hidden': ?>
-    <input type="hidden" name="<?=$field_name?>" value="<?=$value?>" aria-label="<?=$field_name?>">
+    <input type="hidden" name="<?=$field_name?>" value="<?=$value?>"<?=$accessability_attr?>>
 <?php break;
 
 case 'radio_block':
@@ -130,7 +136,8 @@ if ($field['type'] == 'checkbox' && ! $value) {
         'force_react' => isset($field['force_react']) ? $field['force_react'] : false,
         'jsonify' => isset($field['jsonify']) ? $field['jsonify'] : false,
         'class' => $class,
-        'toggle_all' => isset($field['toggle_all']) ? $field['toggle_all'] : null
+        'toggle_all' => isset($field['toggle_all']) ? $field['toggle_all'] : null,
+        'id' => $accessability_id,
     ]); ?>
 <?php break;
 
@@ -151,6 +158,7 @@ case 'dropdown': ?>
         'group_toggle' => isset($field['group_toggle']) ? $field['group_toggle'] : null,
         'empty_text' => isset($field['empty_text']) ? lang($field['empty_text']) : lang('choose_wisely'),
         'class' => $class,
+        'id' => $accessability_id,
     ]); ?>
 <?php break;
 
@@ -162,6 +170,7 @@ case 'toggle': ?>
         'disabled' => (isset($field['disabled']) && $field['disabled'] == true),
         'group_toggle' => isset($field['group_toggle']) ? $field['group_toggle'] : null,
         'class' => $class,
+        'id' => $accessability_id,
     ]); ?>
 <?php break;
 
@@ -169,7 +178,7 @@ case 'textarea':
     if ($class): ?>
         <div class="<?=$class?>" <?=isset($field['group']) ? ' data-group="' . $field['group'] . '"' : ''?>>
     <?php endif ?>
-            <textarea aria-label="<?=$field_name?>" name="<?=$field_name?>" <?=(isset($field['cols']) ? "cols=\"{$field['cols']}\"" : "")?> <?=(isset($field['rows']) ? "rows=\"{$field['rows']}\"" : "")?> <?=$attrs?>><?=(isset($field['kill_pipes']) && $field['kill_pipes'] === true) ? str_replace('|', NL, $value) : $value?></textarea>
+            <textarea name="<?=$field_name?>" <?=(isset($field['cols']) ? "cols=\"{$field['cols']}\"" : "")?> <?=(isset($field['rows']) ? "rows=\"{$field['rows']}\"" : "")?> <?=$attrs?><?=$accessability_attr?>><?=(isset($field['kill_pipes']) && $field['kill_pipes'] === true) ? str_replace('|', NL, $value) : $value?></textarea>
     <?php if ($margin_top or $margin_left): ?>
         </div>
     <?php endif ?>

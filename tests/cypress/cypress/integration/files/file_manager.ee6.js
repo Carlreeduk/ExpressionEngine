@@ -306,7 +306,7 @@ context('File Manager', () => {
 
         //page.get('manage_actions').eq(0).find('li.edit a').click()
         cy.get('tr[file_id="1"] .toolbar-wrap .js-dropdown-toggle').click()
-        cy.get('a[title="Edit"]').filter(':visible').first().click()
+        cy.get('a[title*="Edit"]').filter(':visible').first().click()
         
         cy.hasNoErrors()
 
@@ -317,7 +317,7 @@ context('File Manager', () => {
         beforeEach_all_files();
         //page.get('manage_actions').eq(0).find('li.crop a').click()
         cy.get('tr[file_id="1"] .toolbar-wrap .js-dropdown-toggle').click()
-        cy.get('a[title="Edit"]').filter(':visible').first().click()
+        cy.get('a[title*="Edit"]').filter(':visible').first().click()
         cy.get('button[data-action="crop"]').click()
 
         cy.hasNoErrors()
@@ -818,7 +818,7 @@ context('File Manager', () => {
 
                 cy.get('.file-grid__wrapper .file-grid__file .file-metadata__wrapper').then(function($td) {
                     let files_switched = _.map($td, function(el) {
-                        return $(el).find('span').first().text();
+                        return $(el).find('span:not(.sr-only)').first().text();
                     })
                     expect(files_switched).to.deep.equal(sorted_files)
                 })
@@ -855,7 +855,7 @@ context('File Manager', () => {
                     cy.wait(1000)//give JS time to render
                     cy.get('.file-grid__wrapper .file-grid__file .file-metadata__wrapper').then(function($td) {
                         let files_by_title = _.map($td, function(el) {
-                            return $(el).find('span').first().text();
+                            return $(el).find('span:not(.sr-only)').first().text();
                         })
                         expect(files_by_title).to.not.deep.equal(files_by_date)
                         expect(files_by_title).to.not.deep.equal(files_by_date_reversed)
@@ -867,7 +867,7 @@ context('File Manager', () => {
                         cy.wait(1000)//give JS time to render
                         cy.get('.file-grid__wrapper .file-grid__file .file-metadata__wrapper').then(function($td) {
                             let files_by_title_reversed = _.map($td, function(el) {
-                                return $(el).find('span').first().text();
+                                return $(el).find('span:not(.sr-only)').first().text();
                             })
                             expect(files_by_title_reversed).to.deep.equal(files_by_title.reverse())
                         })

@@ -3,6 +3,9 @@ $too_many = isset($too_many) ? $too_many : 8;
 $empty_text = isset($empty_text) ? $empty_text : lang('choose_wisely');
 $field_disabled = isset($field_disabled) ? $field_disabled : false;
 $class = isset($class) ? $class : '';
+$id = isset($id) ? $id : '';
+$id_attr = ($id !== '') ? ' id="' . $id . '"' : '';
+$accessability_text = lang('associated_label_info');
 
 $react = '';
 $sub_class = 'fields-select-drop';
@@ -27,16 +30,20 @@ if ($field_disabled) {
         'isRequired' => isset($is_required) ? isset($is_required) : false,
         'fileManager' => isset($fileManager) ? $fileManager : false,
         'ignoreSectionLabel' => isset($ignoreSectionLabel) ? $ignoreSectionLabel : false,
-        'disabledInput' => false
+        'disabledInput' => false,
+        'id' => $id,
+        'accessabilityText' => $accessability_text,
     ];
     
     $react = 'data-dropdown-react="' . base64_encode(json_encode($component)) . '" data-input-value="' . $field_name . '"';
 }
-
 ?>
 <div <?=$react?> class="<?=$class?>">
 	<div class="<?=$sub_class?>">
 		<div class="select">
+            <?php if ($id !== ''): ?>
+			<output<?=$id_attr?> class="sr-only"><?=lang('associated_label_info')?></output>
+            <?php endif; ?>
 			<div class="select__button">
 				<label class="select__button-label">
 				<?=$display_text?>

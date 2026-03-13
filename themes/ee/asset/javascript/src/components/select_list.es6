@@ -507,7 +507,8 @@ class SelectList extends React.Component {
           </div>
           </div>
         }
-        <FieldInputs nested={props.nested} tooMany={props.tooMany} splitForTwo={props.splitForTwo} list={props.items} selectedItems={props.selected} handle={this.handleSelect} useVirtualization={useVirtualization} flattenedItems={flattenedItems} virtualizationHeight={props.virtualizationHeight || 400}>
+
+        <FieldInputs nested={props.nested} tooMany={props.tooMany} splitForTwo={props.splitForTwo} list={props.items} selectedItems={props.selected} handle={this.handleSelect}  ariaLabel={props.ariaLabel} useVirtualization={useVirtualization} flattenedItems={flattenedItems} virtualizationHeight={props.virtualizationHeight || 400}>
           { ! props.loading && props.items.length == 0 &&
             <NoResults text={props.noResults} />
           }
@@ -559,6 +560,9 @@ class SelectList extends React.Component {
             clearSelection={this.clearSelection}
             selectionRemovable={props.selectionRemovable}
           />
+        }
+        {props.id &&
+          <output className="sr-only" id={props.id}>{EE.lang.associated_label_info}</output>
         }
         {/* Maintain a blank input to easily know when field is empty */}
         { ! props.jsonify && props.selectable && props.selected.length == 0 &&
@@ -623,9 +627,12 @@ function FieldInputs (props) {
 
   if (props.nested) {
     return (
-      <ul className={'field-inputs lots-of-checkboxes__items field-nested' + divClass}>
-        {props.children}
-      </ul>
+      <>
+        <ul className={'field-inputs lots-of-checkboxes__items field-nested' + divClass}>
+          {props.children}
+        </ul>
+
+      </>
     )
   }
 

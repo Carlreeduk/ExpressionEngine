@@ -533,6 +533,7 @@ var SelectList = /*#__PURE__*/function (_React$Component) {
         list: props.items,
         selectedItems: props.selected,
         handle: this.handleSelect,
+        ariaLabel: props.ariaLabel,
         useVirtualization: useVirtualization,
         flattenedItems: flattenedItems,
         virtualizationHeight: props.virtualizationHeight || 400
@@ -582,7 +583,10 @@ var SelectList = /*#__PURE__*/function (_React$Component) {
         item: this.getFullItem(props.selected[0]),
         clearSelection: this.clearSelection,
         selectionRemovable: props.selectionRemovable
-      }), !props.jsonify && props.selectable && props.selected.length == 0 && React.createElement("input", {
+      }), props.id && React.createElement("output", {
+        className: "sr-only",
+        id: props.id
+      }, EE.lang.associated_label_info), !props.jsonify && props.selectable && props.selected.length == 0 && React.createElement("input", {
         type: "hidden",
         name: props.multi ? props.name + '[]' : props.name,
         value: "",
@@ -723,9 +727,9 @@ function FieldInputs(props) {
   }
 
   if (props.nested) {
-    return React.createElement("ul", {
+    return React.createElement(React.Fragment, null, React.createElement("ul", {
       className: 'field-inputs lots-of-checkboxes__items field-nested' + divClass
-    }, props.children);
+    }, props.children));
   } // Add scrolling styles when virtualization is active
 
 

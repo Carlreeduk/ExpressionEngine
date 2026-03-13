@@ -33,7 +33,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
  * ExpressionEngine (https://expressionengine.com)
  *
  * @link      https://expressionengine.com/
- * @copyright Copyright (c) 2003-2023, Packet Tide, LLC (https://www.packettide.com)
+ * @copyright Copyright (c) 2003-2026, Packet Tide, LLC (https://www.packettide.com)
  * @license   https://expressionengine.com/license Licensed under Apache License, Version 2.0
  */
 var Relationship = /*#__PURE__*/function (_React$Component) {
@@ -388,7 +388,10 @@ var Relationship = /*#__PURE__*/function (_React$Component) {
         ref: function ref(el) {
           return _this5.field = el;
         }
-      }, this.state.selected.length > 0 && React.createElement("ul", {
+      }, React.createElement(React.Fragment, null, React.createElement("output", {
+        id: props.id,
+        className: "sr-only"
+      }, this.lang.accessibility), this.state.selected.length > 0 && React.createElement("ul", {
         className: "list-group list-group--connected mb-s",
         ref: function ref(el) {
           return _this5.listGroup = el;
@@ -472,7 +475,8 @@ var Relationship = /*#__PURE__*/function (_React$Component) {
         onChange: function onChange(handleSearchItem) {
           return _this5.filterChange('search', handleSearchItem.target.value);
         },
-        placeholder: this.lang.search
+        placeholder: this.lang.search,
+        "aria-label": "".concat(this.lang.search, " ").concat(props.button_label ? props.button_label : this.lang.relateEntry)
       }))), props.channels.length > 1 && React.createElement("div", {
         className: "filter-bar__item"
       }, React.createElement(DropDownButton, {
@@ -531,7 +535,7 @@ var Relationship = /*#__PURE__*/function (_React$Component) {
         }, item.instructions));
       }), dropdownItems.length == 0 && React.createElement("div", {
         "class": "dropdown__header text-center"
-      }, this.props.no_results)))));
+      }, this.props.no_results))))));
     }
   }], [{
     key: "renderFields",

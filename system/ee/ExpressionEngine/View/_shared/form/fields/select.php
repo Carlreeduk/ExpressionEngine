@@ -1,6 +1,8 @@
 <?php
 $too_many = isset($too_many) ? $too_many : 8;
 $class = isset($class) ? $class : '';
+$id = isset($id) ? $id : '';
+$id_attr = ($id !== '') ? ' id="' . $id . '"' : '';
 
 if (count($choices) == 0) {
     if (isset($no_results)): ?>
@@ -58,7 +60,11 @@ if ($count <= $too_many
     ?>
 	<div class="fields-select <?=$class?>" data-input-value="<?=$field_name?>">
 		<?php if ($multi) : ?>
-		<input type="hidden" name="<?=$field_name?>" />
+		<input type="hidden" name="<?=$field_name?>"<?=$id_attr?>/>
+        <?php else: ?>
+        <?php if ($id !== ''): ?>
+        <output id="<?=$id?>" class="sr-only"><?=lang('associated_label_info')?></output>
+        <?php endif; ?>
 		<?php endif; ?>
 		<?php if (! isset($scalar) && $multi) {
         $field_name .= '[]';
@@ -150,6 +156,7 @@ else:
         'noResults' => isset($no_results['text']) ? lang($no_results['text']) : null,
         'splitForTwo' => isset($split_for_two) ? $split_for_two : null,
         'toggles' => isset($toggles) ? $toggles : [],
+        'id' => $id,
         'virtualizationThreshold' => isset($virtualization_threshold) ? $virtualization_threshold : 100,
         'virtualizationHeight' => isset($virtualization_height) ? $virtualization_height : 400
     ];

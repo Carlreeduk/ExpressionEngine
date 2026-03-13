@@ -28,6 +28,7 @@
         </table>
     <?php else: ?>
         <table cellspacing="0" <?php if ($class): ?>class="<?=$class?>"<?php endif ?> <?php foreach ($table_attrs as $key => $value):?> <?=$key?>='<?=$value?>'<?php endforeach; ?>>
+            <caption class="sr-only"><?=lang('neutral_legend')?></caption>
             <?php
             if (isset($table_attrs['id'])) {
                 $table_id = $table_attrs['id'];
@@ -241,7 +242,9 @@ else: ?>
                 endif;
             }; ?>"
         id="<?=$grid_field_name?>">
-
+    <?php if (isset($accessabilityId)): ?>
+        <output id="<?=$accessabilityId?>" class="sr-only"><?=lang('associated_label_info')?></output>
+    <?php endif ?>
     <div class="table-responsive">
     <table class="grid-field__table"<?php foreach ($table_attrs as $key => $value):?> <?=$key?>='<?=$value?>'<?php endforeach; ?>>
     <?php if (empty($columns) && empty($data)): ?>
@@ -262,7 +265,7 @@ else: ?>
                 <?php
                 endif;
                 if (isset($vertical_layout)): ?>
-                    <th class="hidden"></th>
+                    <th class="hidden" aria-hidden="true" aria-label="<?=lang('decorative_item')?>"></th>
                 <?php endif;
 
                 foreach ($columns as $settings):
@@ -325,7 +328,7 @@ else: ?>
                 <?php endforeach ?>
 
                 <?php if (!empty($data)): ?>
-                    <th class="grid-field__column-remove"></th>
+                    <th class="grid-field__column-remove" aria-label="<?=lang('remove_btn')?>"></th>
                 <?php endif ?>
         </thead>
     <?php endif ?>
@@ -381,7 +384,9 @@ else: ?>
                                     <i class="fal fa-caret-square-up fa-fw"></i>
                                 </a>
 
-                                <button type="button" data-dropdown-offset="0px, -30px" data-dropdown-pos="bottom-end" class="grid-field__item-tool js-dropdown-toggle"><i class="fal fa-fw fa-cog"></i></button>
+                                <button type="button" data-dropdown-offset="0px, -30px" data-dropdown-pos="bottom-end" class="grid-field__item-tool js-dropdown-toggle" aria-label="<?=lang('grid_tools')?>">
+                                    <i class="fal fa-fw fa-cog"></i>
+                                </button>
 
                                 <div class="dropdown">
                                     <a href class="dropdown__link js-hide-all-grid-field-items"><?=lang('collapse_all')?></a>
@@ -392,10 +397,11 @@ else: ?>
                             </div>
 
                             <div class="field-instruct">
-                                <label>
+                                <label <?php if ($reorder): ?>id="label-reorder-handle"<?php endif ?>>
                                     <?php if ($reorder): ?>
-                                    <button type="button" class="js-grid-reorder-handle">
+                                    <button type="button" class="js-grid-reorder-handle" aria-labelledby="label-reorder-handle">
                                         <i class="icon--reorder reorder"></i>
+                                        <span class="sr-only"><?=lang('reorder_row')?></span>
                                     </button>
                                     <?php endif ?>
                                 </label>
@@ -500,12 +506,12 @@ else: ?>
                         <td class="grid-field__column--tools">
                             <div class="grid-field__column-tools">
                                 <?php if ($reorder): ?>
-                                <button type="button" class="button button--small button--default cursor-move js-grid-reorder-handle">
+                                <button type="button" class="button button--small button--default cursor-move js-grid-reorder-handle" aria-label="<?=lang('reorder_row') . lang('button')?>">
                                     <span class="grid-field__column-tool"><i class="fal fa-fw fa-arrows-alt"></i></span>
                                 </button>
                                 <?php endif ?>
                                 <button type="button" rel="remove_row" class="button button--small button--default">
-                                    <span class="grid-field__column-tool danger-link" title="<?=lang('remove_row')?>"><i class="fal fa-fw fa-trash-alt"><span class="hidden"><?=lang('remove_row')?></span></i></span>
+                                    <span class="grid-field__column-tool danger-link" title="<?=lang('remove_row') . lang('button')?>"><i class="fal fa-fw fa-trash-alt"><span class="hidden"><?=lang('remove_row')?></span></i></span>
                                 </button>
                             </div>
                         </td>
